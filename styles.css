@@ -1,0 +1,825 @@
+body {
+  width: 300px;
+  margin: 0;
+  padding: 12px;
+  font-family: 'Segoe UI', system-ui;
+  background: #111111;
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.title {
+  text-align: center;
+  color: #2196F3;
+  font-size: 1.8em;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+}
+
+.subtitle {
+  text-align: center;
+  color: #888;
+  font-size: 1.1em;
+  margin: 0 0 5px;
+  font-weight: 500;
+}
+
+.timer-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 10px auto;
+}
+
+.timer-circle-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: none;
+}
+
+.timer-progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.progress-ring__circle {
+  cx: 110;
+  cy: 110;
+  r: 98;
+  fill: none;
+  stroke: #2196F3;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+.progress-ring__background {
+  cx: 110;
+  cy: 110;
+  r: 98;
+  fill: none;
+  stroke: #2d2d2d;
+  stroke-width: 8;
+}
+
+#timer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.8em;
+  font-weight: 500;
+  color: #fff;
+  font-family: 'Roboto Mono', monospace;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Add media query for very long times */
+@media screen and (max-width: 340px) {
+  #timer {
+    font-size: 2.4em;
+  }
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+input[type="number"] {
+  width: 80px;
+  padding: 10px 15px;
+  border: 2px solid rgba(33, 150, 243, 0.3);
+  border-radius: 12px;
+  background: rgba(33, 150, 243, 0.05);
+  color: #fff;
+  font-size: 1.3em;
+  text-align: center;
+  font-family: 'Roboto Mono', monospace;
+  transition: all 0.3s ease;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #2196F3, #1976D2);
+  color: white;
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+}
+
+.btn.secondary {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+  color: white;
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.btn.secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+}
+
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  margin: 5px 0;
+  background: rgba(33, 150, 243, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(33, 150, 243, 0.1);
+}
+
+.stat-item {
+  text-align: center;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.stat-value {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #2196F3;
+  text-shadow: 0 0 10px rgba(33, 150, 243, 0.2);
+}
+
+.stat-label {
+  color: #888;
+  font-size: 0.9em;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.history-section {
+  margin-top: 5px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.search-container {
+  position: relative;
+  margin: 10px 0;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+
+.search-container.expanded {
+  height: 40px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 35px 8px 15px;
+  border: 2px solid #2196F3;
+  border-radius: 8px;
+  background: rgba(33, 150, 243, 0.1);
+  color: #fff;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2196F3;
+  cursor: pointer;
+}
+
+.history-list {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.session-item {
+  display: grid;
+  grid-template-columns: 80px minmax(90px, auto) 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: rgba(33, 150, 243, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(33, 150, 243, 0.1);
+}
+
+.session-item:hover {
+  transform: translateX(5px);
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.session-item .session-time {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #2196F3;
+  text-align: left;
+}
+
+.session-item .session-status {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+  justify-self: center;
+}
+
+.session-item span:last-child {
+  text-align: right;
+  color: #bbb;
+  font-size: 1em;
+  font-weight: 500;
+  padding-right: 8px;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.session-status {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.session-status.completed {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4CAF50;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.session-status.interrupted {
+  background: rgba(244, 67, 54, 0.15);
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.show-more {
+  width: 100%;
+  padding: 8px;
+  margin-top: 12px;
+  background: rgba(33, 150, 243, 0.1);
+  color: #2196F3;
+  border: 1px solid rgba(33, 150, 243, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.show-more:hover {
+  background: rgba(33, 150, 243, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Add history toggle styles */
+.history-toggle {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(145deg, #1a1a1a, #222222);
+  color: #2196F3;
+  border: 1px solid rgba(33, 150, 243, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 15px;
+}
+
+.history-toggle:hover {
+  background: linear-gradient(145deg, #222222, #1a1a1a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Add this to explicitly hide any icons in history toggle */
+.history-toggle i {
+  display: none;
+}
+
+/* Add styles for show less button */
+.show-less {
+  width: 100%;
+  padding: 8px;
+  margin-top: 12px;
+  background: rgba(33, 150, 243, 0.1);
+  color: #2196F3;
+  border: 1px solid rgba(33, 150, 243, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.show-less:hover {
+  background: rgba(33, 150, 243, 0.15);
+  transform: translateY(-1px);
+}
+
+.show-less i {
+  font-size: 0.8em;
+}
+
+/* Remove search button */
+.search-toggle {
+  display: none;
+}
+
+/* Update history container styles */
+.history-container {
+  max-height: none;
+  overflow-y: visible;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  transform: none;
+  padding-right: 4px;
+  cursor: pointer;
+}
+
+.history-container:hover {
+  background: rgba(33, 150, 243, 0.02);
+  border-radius: 12px;
+}
+
+.history-container.expanded {
+  opacity: 1;
+  transform: none;
+  margin-top: 15px;
+}
+
+/* Add session header styles */
+.session-header {
+  display: grid;
+  grid-template-columns: 80px minmax(90px, auto) 1fr;
+  gap: 12px;
+  padding: 0 12px 12px 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(33, 150, 243, 0.2);
+  color: #888;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.session-header span:first-child {
+  text-align: left;
+}
+
+.session-header span:nth-child(2) {
+  text-align: center;
+}
+
+.session-header span:last-child {
+  text-align: right;
+  padding-right: 8px;
+  color: #999;
+  font-weight: 600;
+}
+
+/* Update scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(33, 150, 243, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(33, 150, 243, 0.5);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(33, 150, 243, 0.7);
+}
+
+/* Smooth scroll behavior */
+.history-list, 
+.tracks-container {
+  scroll-behavior: smooth;
+}
+
+/* Optional: Add subtle hover effect for time */
+.session-item:hover span:last-child {
+  color: #fff;
+}
+
+/* Update history section styles */
+.history-section {
+  margin-top: 5px;
+}
+
+/* Update history list styles */
+.history-list {
+  scroll-behavior: smooth;
+  opacity: 1;
+  transform: none;
+}
+
+/* Update session items container */
+.session-item:nth-child(n+5) {
+  display: grid;
+}
+
+.history-container.expanded .session-item:nth-child(n+5) {
+  display: grid;
+}
+
+/* Make show more/less buttons clearly clickable */
+.show-more, .show-less {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+
+/* Prevent text selection in history container */
+.history-container {
+  user-select: none;
+}
+
+/* Keep session items clickable for copy/paste */
+.session-item {
+  user-select: text;
+}
+
+/* Ensure history list is always visible */
+.history-list {
+  opacity: 1;
+  transform: none;
+  display: grid;
+  gap: 8px;
+}
+
+.music-controls {
+  margin: 10px 0;
+  padding: 15px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.music-section-title {
+  color: #fff;
+  font-size: 1.2em;
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-section-title i {
+  color: #2196F3;
+}
+
+.track-selector {
+  margin-bottom: 15px;
+}
+
+.track-label {
+  display: block;
+  color: #888;
+  font-size: 0.9em;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.music-select {
+  width: 100%;
+  padding: 10px;
+  background: #2d2d2d;
+  border: 1px solid #3a3a3a;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 20px;
+  transition: all 0.2s ease;
+}
+
+.music-select:hover {
+  background-color: #363636;
+  border-color: #2196F3;
+}
+
+.music-select:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+.music-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.music-btn {
+  background: #2196F3;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.music-btn:hover {
+  background: #1976D2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.music-btn:active {
+  transform: translateY(0);
+}
+
+.music-btn.active {
+  background: #1565C0;
+}
+
+.volume-control {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+
+.volume-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.volume-label i {
+  color: #2196F3;
+}
+
+#volumeSlider {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  background: #3a3a3a;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+#volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #2196F3;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#volumeSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+#volumeSlider:focus {
+  outline: none;
+}
+
+/* Tracks Container */
+.tracks-container {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  padding-right: 8px;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.track-item {
+  background: #2d2d2d;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.track-item:hover {
+  background: #363636;
+  transform: translateX(2px);
+}
+
+.track-item.active {
+  background: #2196F3;
+}
+
+.track-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.track-title {
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.track-duration {
+  color: #888;
+  font-size: 0.8em;
+}
+
+.track-progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #2196F3;
+  width: 0%;
+  transition: width 0.2s linear;
+}
+
+/* Player Controls */
+.player-controls {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.main-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.music-btn {
+  background: #2196F3;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-btn:hover {
+  background: #1976D2;
+  transform: translateY(-2px);
+}
+
+.music-btn:active {
+  transform: translateY(0);
+}
+
+.music-btn.active {
+  background: #1565C0;
+}
+
+/* Volume Control */
+.volume-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.volume-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 0.9em;
+}
+
+.volume-label i {
+  color: #2196F3;
+}
+
+#volumeSlider {
+  flex-grow: 1;
+  accent-color: #2196F3;
+}
+
+/* Scrollbar Styles */
+.tracks-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tracks-container::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+.tracks-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.tracks-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Make transitions smoother */
+* {
+  transition: all 0.2s ease;
+} 
